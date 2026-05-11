@@ -264,7 +264,7 @@ TRANSLATIONS = {
         
         # Messages
         'report_submitted': 'Your report has been submitted! +10 points! AI Confidence: {confidence}%',
-        'login_success': 'Welcome back! Thank you for contributing to Sentinel AI.',
+        'login_success': 'Welcome back! Thank you for contributing to FloodGuard.',
         'official_login': 'Welcome back, Officer! Thank you for keeping our community safe.',
         'analyst_login': 'Welcome back, Analyst! Your insights help protect our community.',
         'registration_success': 'Your account has been created! You can now log in.',
@@ -351,9 +351,9 @@ TRANSLATIONS = {
         'user_not_found': 'User not found.',
 
         # Brand Keys
-        'coastal_alert': 'Sentinel AI',
-        'coastal_safety_network': 'Sentinel AI',
-        'coastal_safety_ai_assistant': 'Sentinel AI Assistant',
+        'coastal_alert': 'FloodGuard',
+        'coastal_safety_network': 'FloodGuard',
+        'coastal_safety_ai_assistant': 'FloodGuard Assistant',
         'protecting_coastal_communities': 'Protecting communities worldwide',
         'maximum_intelligence': 'Maximum Intelligence, Maximum Safety',
         'active': 'ACTIVE',
@@ -413,11 +413,11 @@ TRANSLATIONS = {
         'level': 'நிலை',
         
         'report_submitted': 'உங்கள் புகாரை சமர்ப்பித்துள்ளோம்! +10 புள்ளிகள்! AI நம்பகத்தன்மை: {confidence}%',
-        'login_success': 'மீண்டும் வரவேற்கிறோம்! Sentinel AI-க்கு பங்களித்தமைக்கு நன்றி.',
+        'login_success': 'மீண்டும் வரவேற்கிறோம்! FloodGuard-க்கு பங்களித்தமைக்கு நன்றி.',
         'registration_success': 'உங்கள் கணக்கு உருவாக்கப்பட்டது! இப்போது நீங்கள் உள்நுழையலாம்.',
-        'coastal_alert': 'Sentinel AI',
-        'coastal_safety_network': 'Sentinel AI',
-        'coastal_safety_ai_assistant': 'Sentinel AI உதவியாளர்',
+        'coastal_alert': 'FloodGuard',
+        'coastal_safety_network': 'FloodGuard',
+        'coastal_safety_ai_assistant': 'FloodGuard உதவியாளர்',
         'maximum_intelligence': 'அதிகபட்ச அறிவுத்திறன், அதிகபட்ச பாதுகாப்பு',
         'search_placeholder': 'தேடுக...',
         'active': 'செயலில்',
@@ -492,11 +492,11 @@ TRANSLATIONS = {
         'total_reports': 'कुल रिपोर्ट',
         
         'report_submitted': 'आपकी रिपोर्ट सबमिट कर दी गई है! +10 अंक! AI विश्वास: {confidence}%',
-        'login_success': 'वापसी पर स्वागत है! Sentinel AI में योगदान देने के लिए धन्यवाद।',
+        'login_success': 'वापसी पर स्वागत है! FloodGuard में योगदान देने के लिए धन्यवाद।',
         'registration_success': 'आपका खाता बन गया है! अब आप लॉगिन कर सकते हैं।',
-        'coastal_alert': 'Sentinel AI',
-        'coastal_safety_network': 'Sentinel AI',
-        'coastal_safety_ai_assistant': 'Sentinel AI सहायक',
+        'coastal_alert': 'FloodGuard',
+        'coastal_safety_network': 'FloodGuard',
+        'coastal_safety_ai_assistant': 'FloodGuard सहायक',
         'maximum_intelligence': 'अधिकतम इंटेलिजेंस, अधिकतम सुरक्षा',
         'search_placeholder': 'उपयोगकर्ता, रिपोर्ट, स्थान खोजें...',
         'active': 'सक्रिय',
@@ -566,11 +566,11 @@ TRANSLATIONS = {
         'level': 'స్థాయి',
         
         'report_submitted': 'మీ నివేదిక సమర్పించబడింది! +10 పాయింట్లు! AI నమ్మకం: {confidence}%',
-        'login_success': 'మళ్లీ స్వాగతం! Sentinel AI పట్ల మీ కృషికి ధన్యవాదాలు.',
+        'login_success': 'మళ్లీ స్వాగతం! FloodGuard పట్ల మీ కృషికి ధన్యవాదాలు.',
         'registration_success': 'మీ ఖాతా సృష్టించబడింది! మీరు ఇప్పుడు లాగిన్ చేయవచ్చు.',
-        'coastal_alert': 'Sentinel AI',
-        'coastal_safety_network': 'Sentinel AI',
-        'coastal_safety_ai_assistant': 'Sentinel AI అసిస్టెంట్',
+        'coastal_alert': 'FloodGuard',
+        'coastal_safety_network': 'FloodGuard',
+        'coastal_safety_ai_assistant': 'FloodGuard అసిస్టెంట్',
         'maximum_intelligence': 'గరిష్ట మేధస్సు, గరిష్ట భద్రత',
         'search_placeholder': 'శోధించండి...',
         'active': 'క్రియాశీలకంగా ఉంది',
@@ -629,9 +629,9 @@ TRANSLATIONS = {
         'level': 'ലെവൽ',
         
         'report_submitted': 'നിങ്ങളുടെ റിപ്പോർട്ട് സമർപ്പിച്ചു! +10 പോയിന്റുകൾ! AI ആത്മവിശ്വാസം: {confidence}%',
-        'login_success': 'വീണ്ടും സ്വാഗതം! Sentinel AI-ലേക്ക് സംഭാവന ചെയ്തതിന് നന്ദി.',
-        'coastal_alert': 'Sentinel AI',
-        'coastal_safety_network': 'Sentinel AI',
+        'login_success': 'വീണ്ടും സ്വാഗതം! FloodGuard-ലേക്ക് സംഭാവന ചെയ്തതിന് നന്ദി.',
+        'coastal_alert': 'FloodGuard',
+        'coastal_safety_network': 'FloodGuard',
         'maximum_intelligence': 'പരമാവധി ഇന്റലിജൻസ്, പരമാവധി സുരക്ഷ',
         'active': 'സജീവം',
         'quick_search': '്രുത തിരയൽ',
@@ -680,10 +680,10 @@ TRANSLATIONS = {
         'level': 'ಹಂತ',
         
         'report_submitted': 'ನಿಮ್ಮ ವರದಿಯನ್ನು ಸಲ್ಲಿಸಲಾಗಿದೆ! +10 ಅಂಕಗಳು! AI ವಿಶ್ವಾಸ: {confidence}%',
-        'login_success': 'ಮತ್ತೆ ಸ್ವಾಗತ! Sentinel AI ಗೆ ಕೊಡುಗೆ ನೀಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.',
-        'coastal_alert': 'Sentinel AI',
-        'coastal_safety_network': 'Sentinel AI',
-        'coastal_safety_ai_assistant': 'Sentinel AI Assistant',
+        'login_success': 'ಮತ್ತೆ ಸ್ವಾಗತ! FloodGuard ಗೆ ಕೊಡುಗೆ ನೀಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.',
+        'coastal_alert': 'FloodGuard',
+        'coastal_safety_network': 'FloodGuard',
+        'coastal_safety_ai_assistant': 'FloodGuard Assistant',
         'protecting_coastal_communities': 'Protecting communities worldwide',
         'maximum_intelligence': 'ಗರಿಷ್ಠ ಬುದ್ಧಿವಂತಿಕೆ, ಗರಿಷ್ಠ ಸುರಕ್ಷತೆ',
         'active': 'ಸಕ್ರಿಯ',
@@ -1990,7 +1990,7 @@ def send_hazard_alerts(report, auto_assign_volunteers=False, assigner_id=None):
             main_sid = None
             if should_send_details:
                 alert_body = (
-                    f"🚨 *Sentinel AI: HAZARD ALERT*\n\n"
+                    f"🚨 *FloodGuard: HAZARD ALERT*\n\n"
                     f"⚠️ *{report.hazard_type.upper().replace('_', ' ')} ALERT*\n"
                     f"A hazard has been verified {distance:.1f}km from your location.\n\n"
                     f"📝 *Title:* {report.title}\n"
@@ -2015,7 +2015,7 @@ def send_hazard_alerts(report, auto_assign_volunteers=False, assigner_id=None):
             # Send the Volunteer Mission / Help Request
             if is_nearby_volunteer:
                 mission_body = (
-                    f"🤝 *Sentinel AI: HELP REQUEST*\n\n"
+                    f"🤝 *FloodGuard: HELP REQUEST*\n\n"
                     f"You have been assigned to assist with this hazard ({distance:.1f}km away).\n"
                     f"Your help is vital! Please review the details above.\n\n"
                     f"*Action REQUIRED:* Reply with:\n"
@@ -3273,7 +3273,7 @@ def send_early_warning_alerts(warning):
             
             # Send WhatsApp Alert if linked
             if user.whatsapp_number:
-                whatsapp_body = f"🛡️ *Sentinel AI: EARLY WARNING*\n\n{alert_message}\n\n📍 *Area:* {warning.get('location', 'Your Region')}\n\n🔗 *Dashboard:* {request.url_root.rstrip('/')}/dashboard\n\nFollow safety protocols immediately."
+                whatsapp_body = f"🛡️ *FloodGuard: EARLY WARNING*\n\n{alert_message}\n\n📍 *Area:* {warning.get('location', 'Your Region')}\n\n🔗 *Dashboard:* {request.url_root.rstrip('/')}/dashboard\n\nFollow safety protocols immediately."
                 send_whatsapp_message(user.whatsapp_number, whatsapp_body)
                 
             users_alerted += 1
@@ -3365,7 +3365,7 @@ def send_global_alert():
                     hazard_details.append(f"{idx}. *{loc_name}* ({loc_type})\n   _{loc_desc[:100]}_")
                 
                 # Create comprehensive WhatsApp message
-                whatsapp_body = f"""⚡ *Sentinel AI: GLOBAL BROADCAST*
+                whatsapp_body = f"""⚡ *FloodGuard: GLOBAL BROADCAST*
 
 🚨 *EMERGENCY ALERT*
 
@@ -4043,7 +4043,7 @@ def assign_volunteer_to_hazard():
     
     # Send WhatsApp notification if volunteer user has linked their account
     if volunteer_user.whatsapp_number:
-        whatsapp_body = f"🤝 *Sentinel AI: VOLUNTEER ASSIGNMENT*\n\n{notification_message}\n\n📍 *Hazard:* {hazard_title}\n📏 *Distance:* {distance_km:.1f}km\n\n🔗 *Dashboard:* {request.url_root.rstrip('/')}/dashboard\n\n*Reply:*\n1️⃣ to *Accept*\n2️⃣ to *Reject*"
+        whatsapp_body = f"🤝 *FloodGuard: VOLUNTEER ASSIGNMENT*\n\n{notification_message}\n\n📍 *Hazard:* {hazard_title}\n📏 *Distance:* {distance_km:.1f}km\n\n🔗 *Dashboard:* {request.url_root.rstrip('/')}/dashboard\n\n*Reply:*\n1️⃣ to *Accept*\n2️⃣ to *Reject*"
         send_whatsapp_message(volunteer_user.whatsapp_number, whatsapp_body)
     
     db.session.commit()
@@ -4520,7 +4520,7 @@ def accept_volunteer_assignment(assignment_id):
             hazard = EmergencyEvent.query.get(assignment.emergency_event_id)
             
         if hazard:
-            loc_msg = f"📍 *Sentinel AI: Mission Location*\n\nYou've accepted the assignment for: *{hazard.title}*\n\n🗺️ *Google Maps:* https://www.google.com/maps/search/?api=1&query={hazard.latitude},{hazard.longitude}\n\nProceed with caution!"
+            loc_msg = f"📍 *FloodGuard: Mission Location*\n\nYou've accepted the assignment for: *{hazard.title}*\n\n🗺️ *Google Maps:* https://www.google.com/maps/search/?api=1&query={hazard.latitude},{hazard.longitude}\n\nProceed with caution!"
             send_whatsapp_message(current_user.whatsapp_number, loc_msg)
             
     db.session.commit()
@@ -5135,7 +5135,7 @@ def whatsapp_webhook():
         
         # If no user matches the number, and no session exists, initiate login
         if incoming_msg in ['hi', 'hello', 'hey', 'ji', 'start', 'login']:
-            msg.body("🛡️ Welcome to *Sentinel AI*! \n\nPlease enter your *username* to link your account:")
+            msg.body("🛡️ Welcome to *FloodGuard*! \n\nPlease enter your *username* to link your account:")
             # Create a generic entry or mark existing if needed? Actually, since many users might try,
             # we need a way to track sessions by phone number. 
             # I'll use a dedicated static dictionary for sessions if database is too slow/complex for multi-step.
@@ -5188,7 +5188,7 @@ def whatsapp_webhook():
     # USER IS LINKED - Handle commands
     if incoming_msg in ['hi', 'hello', 'hey', 'ji', 'status', 'start']:
         msg.body(
-            f"🛡️ *SENTINEL AI ASSISTANT*\n"
+            f"🛡️ *FLOODGUARD ASSISTANT*\n"
             f"━━━━━━━━━━━━━━\n"
             f"👤 *User:* {user.username}\n"
             f"✅ *Status:* Monitoring Active\n"
@@ -5332,7 +5332,7 @@ def whatsapp_webhook():
             msg.body("No active accepted assignments to cancel.")
         return str(resp)
 
-    msg.body("🤖 *Sentinel AI Assistant*\n\nType 'status' to check your link.\nReply '1' to Accept or '2' to Reject pending assignments.")
+    msg.body("🤖 *FloodGuard Assistant*\n\nType 'status' to check your link.\nReply '1' to Accept or '2' to Reject pending assignments.")
     return str(resp)
 
 @app.route('/whatsapp-setup')

@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# WhatsApp Integration Setup Script for Sentinel AI (Local Version)
+# WhatsApp Integration Setup Script for FloodGuard (Local Version)
 # This script helps you set up ngrok and configure the Twilio webhook
 
 echo "============================================================"
-echo "🛡️  Sentinel AI - WhatsApp Integration Setup"
+echo "🛡️  FloodGuard - WhatsApp Integration Setup"
 echo "============================================================"
 echo ""
 

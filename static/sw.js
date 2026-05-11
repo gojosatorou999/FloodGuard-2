@@ -109,7 +109,7 @@ self.addEventListener('push', (event) => {
     };
 
     event.waitUntil(
-        self.registration.showNotification('Sentinel AI Emergency', options)
+        self.registration.showNotification('FloodGuard Emergency', options)
     );
 });
 

@@ -1,7 +1,488 @@
 {% extends "base.html" %}
 
 {% block head_extra %}
+<!-- Leaflet CSS for Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+    /* Custom styles for index page only */
+    body.index-page {
+        background: transparent !important;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* Deep Oceanic Gradient for the index background */
+    .index-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+
+    /* Subtle overlay for texture */
+    .index-background::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.2;
+        pointer-events: none;
+    }
+
+    /* Main Container - Full width, no black layer */
+    .landing-container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        position: relative;
+        min-height: 75vh;
+        margin-top: -80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: calc(4rem + 80px) 2rem 4rem 2rem;
+        text-align: left;
+        animation: fadeIn 1s ease-out forwards;
+        overflow: hidden;
+        width: 100%;
+    }
+    
+    /* Scroll Reveal Animations */
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(14, 165, 233, 0.15);
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        color: #38bdf8;
+        padding: 0.8rem 1.8rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .hero-title {
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 6rem;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 10px 30px rgba(14, 165, 233, 0.2);
+    }
+    
+    .hero-title-sub {
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 3rem;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 2rem;
+        color: #e2e8f0;
+        text-shadow: 0 10px 30px rgba(14, 165, 233, 0.2);
+    }
+
+    .hero-subtitle {
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 1.45rem;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 900px;
+        margin: 1.5rem 0 3rem 0 !important;
+        line-height: 1.7;
+        text-align: left !important;
+        align-self: flex-start !important;
+        padding-left: 0 !important;
+    }
+
+    /* Hero Map Section Background */
+    #hero-map {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        background-color: #0f172a;
+    }
+
+    .hero-map-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 400; /* Placed between map tiles (200) and markers/popups (600/700) */
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 58, 138, 0.70) 100%);
+        pointer-events: none;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 2rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Incubation Section */
+    .incubation-section {
+        padding: 3rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.2);
+        margin-bottom: 5rem;
+        text-align: center;
+    }
+
+    .incubation-title {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        font-weight: 600;
+    }
+
+    .incubation-logos {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .incubation-logo {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-weight: bold;
+        color: #cbd5e1;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    /* Why FloodGuard Section */
+    .features-section {
+        padding: 4rem 0;
+        text-align: center;
+    }
+
+    .section-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        color: #ffffff;
+    }
+
+    .feature-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        height: 100%;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(14, 165, 233, 0.4);
+        box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(14, 165, 233, 0.15);
+    }
+
+    .feature-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(3, 105, 161, 0.2) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem auto;
+        border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    .feature-icon-wrapper i {
+        font-size: 2.5rem;
+        color: #38bdf8;
+    }
+
+    .feature-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #ffffff;
+    }
+
+    .feature-desc {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        font-size: 1.1rem;
+    }
+
+    /* Communities Section */
+    .communities-section {
+        padding: 6rem 0;
+    }
+
+    .community-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 3rem;
+    }
+
+    .community-tab {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.8);
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .community-tab.active, .community-tab:hover {
+        background: #0ea5e9;
+        color: white;
+        border-color: #0ea5e9;
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+    }
+
+    .community-content-box {
+        background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 4rem;
+        backdrop-filter: blur(20px);
+    }
+
+    .community-content-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+    }
+
+    .community-benefit {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .benefit-icon {
+        background: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 5px;
+    }
+
+    .benefit-text {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+    }
+
+    /* Demo Section */
+    .demo-section {
+        padding: 6rem 0;
+        background: rgba(0, 0, 0, 0.2);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .demo-container {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .demo-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 2rem;
+    }
+
+    .demo-list li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .demo-list i {
+        color: #38bdf8;
+        font-size: 1.25rem;
+    }
+
+    .demo-form-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 3rem;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-control-custom {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        width: 100%;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        outline: none;
+        border-color: #0ea5e9;
+        background: rgba(0, 0, 0, 0.5);
+        box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+    
+    .form-control-custom::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-label-custom {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        width: 100%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+    }
+
+    /* Footer */
+    .landing-footer {
+        padding: 4rem 0 2rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+    }
+
+    .footer-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 2rem;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .footer-desc {
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 600px;
+        margin: 0 auto 2rem auto;
+        line-height: 1.6;
+    }
+
+    .footer-bottom {
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 992px) {
+        .demo-container {
+            grid-template-columns: 1fr;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        .community-content-box {
+            padding: 2rem;
+        }
+        .feature-card {
+            padding: 2rem 1.5rem;
+        }
+    }
+
     /* Custom styles for index page only */
     body.index-page {
         background: transparent !important;
@@ -615,39 +1096,47 @@
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
+
 </style>
 {% endblock %}
 
 {% block content %}
-<!-- Transparent Background -->
 <div class="index-background"></div>
 
-<!-- Add index-page class to body -->
 <script>
     document.body.classList.add('index-page');
 </script>
 
-<!-- Main Content Container with Black Transparent Background - Wider -->
-<div class="main-content-container">
-    <!-- Hero Section with Enhanced Styling -->
-    <section class="hero-section">
-        <div class="text-center">
-            <h1 class="hero-title">🛡️ {{ translate('coastal_alert') }}</h1>
-            <p class="hero-subtitle">{{ translate('maximum_intelligence') }}</p>
+<!-- Hero Section (Full Width Background) -->
+<section class="hero-section">
+    <div id="hero-map"></div>
+    <div class="hero-map-overlay"></div>
+    
+    <div class="hero-content">
+        <div class="hero-badge">Next-Gen Flood Risk Assessment</div>
+        <h1 class="hero-title">Stay ahead of Floods</h1>
+        <h2 class="hero-title-sub">Predict, Plan & Protect</h2>
+        <p class="hero-subtitle mb-0">
+            India has witnessed a staggering 1400% surge in flood-related economic losses between 1990 and 2020 (CWC), driven by rapid urbanization and climate change. Despite this alarming trend, there remains a significant gap in localized flood risk assessments, preparedness, and resilience-building.
+        </p>
+    </div>
+</section>
 
-            <!-- Emergency Alert Banner with Enhanced Blinking Effect -->
-            <div class="alert alert-warning glass-effect-enhanced blinking-alert d-inline-flex align-items-center"
-                role="alert">
-                <i class="fas fa-exclamation-triangle me-3"></i>
-                <div>
-                    <strong>{{ translate('coastal_alert') }} {{ translate('active') }}</strong> - {{
-                    translate('protecting_coastal_communities') }}
-                </div>
-            </div>
+<div class="landing-container pt-5">
+
+    <!-- Incubation Section -->
+    <div class="incubation-section rounded-4 reveal">
+        <div class="incubation-title">Incubated in</div>
+        <div class="incubation-logos">
+            <div class="incubation-logo">T-Hub</div>
+            <div class="incubation-logo">IIIT Hyderabad</div>
+            <div class="incubation-logo">CIE</div>
         </div>
-    </section>
+    </div>
 
-    <div class="row mt-4">
+    <!-- Dashboard Section -->
+    <div class="mt-5">
+<div class="row mt-4">
         <div class="col-lg-8">
             <!-- Enhanced Search Bar Section -->
             <div class="card index-card glass-effect-enhanced mb-4 border-0 compact-spacing">
@@ -884,10 +1373,146 @@
                 </div>
             </div>
         </div>
+    
     </div>
-</div>
-{% endblock %}
 
+
+    <!-- Why FloodGuard Section -->
+    <section class="features-section">
+        <h2 class="section-title">Why FloodGuard?</h2>
+        <p class="text-white-50 mb-5" style="font-size: 1.2rem;">Floods are becoming more unpredictable with climate change. At FloodGuard, we help you stay prepared through our 3-step approach:</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 reveal reveal-delay-1">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3 class="feature-title">Predict</h3>
+                    <p class="feature-desc">See how flood risk might change in the coming years using advanced AI and geospatial modeling.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 reveal reveal-delay-2">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Plan</h3>
+                    <p class="feature-desc">Know exactly where to build safely and which vulnerable areas to avoid in your urban planning.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 reveal reveal-delay-3">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Protect</h3>
+                    <p class="feature-desc">Prepare buildings, infrastructure, and communities to drastically reduce potential damage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communities Section -->
+    <section class="communities-section">
+        <h2 class="section-title text-center">Join us in Building Flood-Resilient Communities</h2>
+        
+        <div class="community-tabs justify-content-center">
+            <div class="community-tab active">Governments & Urban Planners</div>
+            <div class="community-tab">Communities & Individuals</div>
+            <div class="community-tab">Businesses</div>
+            <div class="community-tab">Insurance & Financial Institutions</div>
+        </div>
+
+        <div class="community-content-box reveal">
+            <h3 class="community-content-title">Governments & Urban Planners</h3>
+            <p class="text-white-50 mb-4" style="font-size: 1.2rem;">Build smarter, flood-resilient cities with data-driven insights.</p>
+            
+            <div class="community-benefit">
+                <div class="benefit-icon"><i class="fas fa-check"></i></div>
+                <div class="benefit-text">Get flood vulnerability maps and future risk insights to guide zoning, drainage, and infrastructure plans.</div>
+            </div>
+            <div class="community-benefit">
+                <div class="benefit-icon"><i class="fas fa-check"></i></div>
+                <div class="benefit-text">Use real-time dashboards to support emergency response and climate adaptation policies.</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Demo Section -->
+<section class="demo-section reveal">
+    <div class="landing-container demo-container">
+        <div>
+            <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">What to Expect in the Demo:</h2>
+            <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); line-height: 1.6;">
+                See how FloodGuard can help you predict, plan, and protect — before the next flood hits.<br><br>
+                Whether you're a government official, business owner, urban planner, or homeowner, our flood risk assessment tools are built to meet your needs. Book a free demo to explore how FloodGuard works and how it can be tailored for your location.
+            </p>
+            
+            <ul class="demo-list">
+                <li><i class="fas fa-arrow-right"></i> A walk-through of our flood risk assessment process</li>
+                <li><i class="fas fa-arrow-right"></i> Real examples of maps and reports we provide</li>
+                <li><i class="fas fa-arrow-right"></i> Q&A session to discuss your specific requirements</li>
+                <li><i class="fas fa-arrow-right"></i> Customisation options for your use case</li>
+            </ul>
+        </div>
+        
+        <div class="demo-form-card">
+            <h3 class="text-white mb-4">Book a Demo</h3>
+            <form>
+                <div class="mb-3">
+                    <label class="form-label-custom">Full Name*</label>
+                    <input type="text" class="form-control-custom" placeholder="Enter full name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label-custom">Email*</label>
+                    <input type="email" class="form-control-custom" placeholder="Enter email" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label-custom">Organisation / Type*</label>
+                        <select class="form-control-custom" required>
+                            <option value="" disabled selected>Select</option>
+                            <option value="govt">Government</option>
+                            <option value="business">Business</option>
+                            <option value="individual">Individual</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label-custom">Preferred Date*</label>
+                        <input type="date" class="form-control-custom" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label-custom">Specific requirements or questions?</label>
+                    <textarea class="form-control-custom" rows="3" placeholder="Enter your specific requirements or questions..."></textarea>
+                </div>
+                <button type="button" class="btn-submit" onclick="alert('Demo requested successfully! We will contact you soon.')">Watch a Demo</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="landing-footer">
+    <div class="landing-container">
+        <div class="footer-brand">
+            <i class="fas fa-shield-alt text-primary"></i> FloodGuard
+        </div>
+        <p class="footer-desc">
+            FloodGuard combines satellite data, climate models, historical flood patterns, and geospatial analysis to forecast future flood scenarios with precision. Whether it's zoning decisions or emergency planning, we empower safer infrastructure development and climate-resilient investments.
+        </p>
+        <div class="d-flex justify-content-center gap-4 mb-4">
+            <a href="#" class="text-white-50 text-decoration-none">Home</a>
+            <a href="#" class="text-white-50 text-decoration-none">About Us</a>
+        </div>
+        <div class="footer-bottom">
+            © FloodGuard Solutions Pvt. Ltd. 2025, COHORT Coworking @ Kondapur
+        </div>
+    </div>
+</footer>
+{% endblock %}
 {% block scripts %}
 <script>
     // Index page specific JavaScript
@@ -920,14 +1545,7 @@
             }, 300);
         });
 
-        // Focus search input on page load with animation
-        setTimeout(() => {
-            searchInput.focus();
-            searchInput.parentElement.classList.add('focus-glow');
-            setTimeout(() => {
-                searchInput.parentElement.classList.remove('focus-glow');
-            }, 2000);
-        }, 1000);
+        // Auto-focus removed to prevent the page from scrolling down away from the hero map
 
         function performSearch(query) {
             searchResults.style.display = 'block';
@@ -1085,5 +1703,143 @@
     function searchHazard(hazardName) {
         quickSearch(hazardName);
     }
+    
+    // Intersection Observer for Premium Scroll Animations
+    document.addEventListener("DOMContentLoaded", function() {
+        const revealElements = document.querySelectorAll(".reveal");
+        
+        const revealCallback = function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    // Stop observing once animated for performance, or keep it to re-animate
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+    });
+    // Interactive Hero Map Initialization
+    document.addEventListener("DOMContentLoaded", function() {
+        const mapElement = document.getElementById('hero-map');
+        if (!mapElement) return;
+
+        // Default location (e.g., center of India)
+        const defaultLat = 20.5937;
+        const defaultLng = 78.9629;
+        
+        // Initialize Map
+        const heroMap = L.map('hero-map', {
+            zoomControl: false,
+            scrollWheelZoom: false // Disabled to completely prevent scroll trapping
+        }).setView([defaultLat, defaultLng], 14);
+
+        // Add Satellite Tile Layer
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+            maxZoom: 19
+        }).addTo(heroMap);
+
+        // Add Zoom Control back in the right corner
+        L.control.zoom({
+            position: 'bottomright'
+        }).addTo(heroMap);
+
+        // Move the map overlay inside the map container so it sits correctly between Leaflet panes
+        const overlay = document.querySelector('.hero-map-overlay');
+        if (overlay) {
+            mapElement.appendChild(overlay);
+        }
+
+        // Try to get User Location
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+                    
+                    // Fly to user location
+                    heroMap.flyTo([userLat, userLng], 16, {
+                        animate: true,
+                        duration: 3.0
+                    });
+                    
+                    // Create a custom pulse marker
+                    const pulseIcon = L.divIcon({
+                        className: 'pulse-marker',
+                        html: '<div class="pulse-core"></div><div class="pulse-ring"></div>',
+                        iconSize: [24, 24],
+                        iconAnchor: [12, 12]
+                    });
+
+                    L.marker([userLat, userLng], {icon: pulseIcon})
+                        .addTo(heroMap)
+                        .bindPopup('<div style="text-align:center;"><b>Your Current Location</b><br>FloodGuard is analyzing risks near you.</div>')
+                        .openPopup();
+                },
+                function(error) {
+                    console.log("Geolocation error:", error);
+                    // Add generic marker if geo fails
+                    L.marker([defaultLat, defaultLng]).addTo(heroMap).bindPopup('India').openPopup();
+                }
+            );
+        }
+    });
 </script>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+    /* Pulse Marker Custom CSS */
+    .pulse-marker {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .pulse-core {
+        width: 14px;
+        height: 14px;
+        background-color: #0ea5e9;
+        border-radius: 50%;
+        z-index: 2;
+        box-shadow: 0 0 10px rgba(14, 165, 233, 0.8);
+    }
+    .pulse-ring {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background-color: rgba(14, 165, 233, 0.4);
+        border-radius: 50%;
+        z-index: 1;
+        animation: pulsing 2s infinite ease-out;
+    }
+    @keyframes pulsing {
+        0% { transform: scale(0.5); opacity: 1; }
+        100% { transform: scale(2.5); opacity: 0; }
+    }
+    /* Dark Theme Popups for Leaflet */
+    .leaflet-popup-content-wrapper {
+        background: rgba(15, 23, 42, 0.9);
+        color: white;
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+    }
+    .leaflet-popup-tip {
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+</style>
 {% endblock %}

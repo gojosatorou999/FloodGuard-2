@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .hero-map { position: absolute; width: 200px; height: 200px; background: blue; }
+  .leaflet-pane { position: absolute; z-index: 700; width: 100px; height: 100px; background: red; top: 50px; left: 50px; }
+  .overlay { position: absolute; width: 200px; height: 200px; background: rgba(0, 255, 0, 0.5); z-index: 2; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="hero-map">
+  <div class="leaflet-pane"></div>
+</div>
+<div class="overlay"></div>
+</body>
+</html>

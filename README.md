@@ -1,4 +1,4 @@
-# 🛡️ Sentinel AI — Multi-Agent Urban Disaster & Infrastructure Intelligence Platform
+# 🛡️ FloodGuard — Multi-Agent Urban Disaster & Infrastructure Intelligence Platform
 
 <div align="center">
 
@@ -40,9 +40,9 @@ India has **7,516 km of coastline** with over **170 million people** living in l
 
 ---
 
-## 🧠 Sentinel AI: The Solution
+## 🧠 FloodGuard: The Solution
 
-Sentinel AI is not just another disaster app — it is a **multi-agent AI command system** that acts as the autonomous nervous system for urban crisis management.
+FloodGuard is not just another disaster app — it is a **multi-agent AI command system** that acts as the autonomous nervous system for urban crisis management.
 
 ### Multi-Agent Architecture
 
@@ -57,9 +57,9 @@ The platform deploys specialized AI agents that work in concert:
 | **📊 Analytics Agent** | Powers the Analyst Dashboard — live satellite overlays, TGDPS real-time rainfall maps (state + district level), climate source integration, risk simulators. | Continuous |
 | **🤝 Coordination Agent** | Manages inter-departmental resource allocation, SITREP generation, agency registry, and supply chain tracking. | Semi-autonomous |
 
-### Why Sentinel AI vs. Existing Platforms
+### Why FloodGuard vs. Existing Platforms
 
-| Feature Area | Traditional Platforms | 🛡️ Sentinel AI |
+| Feature Area | Traditional Platforms | 🛡️ FloodGuard |
 |:---|:---|:---|
 | **Response Speed** | Manual verification (takes hours) | **Sub-second AI Validation** (3-parameter checking algorithm) |
 | **Reporting Channels** | Single-channel (app or phone) | **Omni-channel**: Online reports, offline AI calling agent, one-tap Voice SOS with lat/long, WhatsApp bot |
@@ -76,7 +76,7 @@ The platform deploys specialized AI agents that work in concert:
 
 ## 🔄 Complete Application Flow
 
-The following is the end-to-end operational flow of Sentinel AI, from incident detection to community resilience building:
+The following is the end-to-end operational flow of FloodGuard, from incident detection to community resilience building:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -534,8 +534,8 @@ The application uses **23 database models** managed via SQLAlchemy + Flask-Migra
 ### 1. Clone & Set Up Environment
 
 ```bash
-git clone https://github.com/varunmax7/sentinelai.git
-cd sentinelai
+git clone https://github.com/varunmax7/floodguard.git
+cd floodguard
 
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -655,7 +655,7 @@ All JSON endpoints require authentication via session cookie unless noted.
 
 ```
 User  →  "Hi"
-Bot   →  "👋 Welcome to Sentinel AI! Please enter your username."
+Bot   →  "👋 Welcome to FloodGuard! Please enter your username."
 User  →  "john_doe"
 Bot   →  "🔐 Please enter your password."
 User  →  "••••••••"
@@ -795,10 +795,10 @@ This project is licensed under the [MIT License](LICENSE).
 
 **Built with ❤️ for Smart India Hackathon — SH-SVA-03**
 
-*"Every minute in a disaster matters. Sentinel AI turns hours into seconds — unifying departments, empowering communities, saving lives."*
+*"Every minute in a disaster matters. FloodGuard turns hours into seconds — unifying departments, empowering communities, saving lives."*
 
 **116 API Routes · 23 Database Models · 48 Templates · 6 Languages · 5 AI Agents**
 
-[⭐ Star this repo](https://github.com/varunmax7/sentinelai) if you find it useful!
+[⭐ Star this repo](https://github.com/varunmax7/floodguard) if you find it useful!
 
 </div>

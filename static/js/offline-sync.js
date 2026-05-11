@@ -1,5 +1,5 @@
 // offline-sync.js
-// Offline-First Reporting System for Sentinel AI
+// Offline-First Reporting System for FloodGuard
 
 class OfflineSyncManager {
     constructor() {

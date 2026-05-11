@@ -14,7 +14,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Sentinel AI">
+    <meta name="apple-mobile-web-app-title" content="FloodGuard">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
@@ -904,7 +904,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-2" id="main-navbar">
         <div class="container-fluid">
             <a class="navbar-brand text-white" href="{{ url_for('home') }}">
-                <i class="fas fa-shield-alt me-2"></i>Sentinel AI
+                <i class="fas fa-shield-alt me-2"></i>FloodGuard
             </a>
 
 
@@ -1263,7 +1263,7 @@
     <!-- Main Content - Proper spacing for fixed navbar -->
     <main class="flex-grow-1 position-relative" style="z-index: 1;">
         <!-- Flash Messages - Centered Container -->
-        <div class="container-fluid">
+        <div class="container-fluid position-absolute w-100" style="z-index: 1020; left: 0; top: 15px;">
             <div class="row justify-content-center">
                 <div class="col-12 col-lg-10 col-xl-8">
                     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -1288,13 +1288,9 @@
             </div>
         </div>
 
-        <!-- Page Content - Centered Container -->
-        <div class="container-fluid">
-            <div class="row justify-content-center">
-                <div class="col-12 col-lg-10 col-xl-8">
-                    {% block content %}{% endblock %}
-                </div>
-            </div>
+        <!-- Page Content - Full Width Container -->
+        <div class="container-fluid px-0">
+            {% block content %}{% endblock %}
         </div>
     </main>
 
@@ -1337,7 +1333,7 @@
 
         <!-- AI Assistant Button - Always Visible -->
         <button class="floating-btn floating-btn-primary" data-bs-toggle="modal" data-bs-target="#chatbotModal"
-            title="Sentinel AI Assistant" id="ai-btn">
+            title="FloodGuard Assistant" id="ai-btn">
             <i class="fas fa-robot"></i>
             <span class="floating-label">AI Assistant</span>
         </button>
@@ -1388,18 +1384,18 @@
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title" id="chatbotModalLabel">
-                        <i class="fas fa-robot me-2"></i>Sentinel AI Assistant
+                        <i class="fas fa-robot me-2"></i>FloodGuard Assistant
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Close"></button>
                 </div>
                 <p class="text-muted mx-auto" style="max-width: 400px;">AI monitoring indicates safe conditions. For
                     real-time updates and comprehensive safety intelligence, please refer to official sources and local
-                    authorities. Sentinel AI provides general information and assistance.</p>
+                    authorities. FloodGuard provides general information and assistance.</p>
                 <div class="modal-body p-0" style="height: 600px;">
                     <iframe src="https://4719b0f3-e556-4a85-ae5b-b8f6a9b345d7-00-3li3araff4yhw.sisko.replit.dev/"
                         style="width: 100%; height: 100%; border: none; border-radius: 0 0 0.375rem 0.375rem;"
-                        title="Sentinel AI Assistant">
+                        title="FloodGuard Assistant">
                     </iframe>
                 </div>
             </div>
@@ -1414,7 +1410,7 @@
                     <div class="d-flex align-items-center">
                         <i class="fas fa-shield-alt fa-2x me-3 text-info"></i>
                         <div>
-                            <h5 class="fw-bold mb-0">Sentinel AI</h5>
+                            <h5 class="fw-bold mb-0">FloodGuard</h5>
                             <p class="text-muted small">Help protect your community</p>
                         </div>
                     </div>
@@ -1458,7 +1454,7 @@
                 </div>
                 <div class="col-md-4 text-md-end">
                     <p class="mb-0 small text-light-50">
-                        &copy; 2026 Sentinel AI. All rights reserved.
+                        &copy; 2026 FloodGuard. All rights reserved.
                     </p>
                 </div>
             </div>

@@ -1,6 +1,6 @@
 {
-  "name": "Sentinel AI - Disaster Management",
-  "short_name": "Sentinel AI",
+  "name": "FloodGuard - Disaster Management",
+  "short_name": "FloodGuard",
   "description": "AI-Powered Emergency Response & Incident Management System",
   "start_url": "/",
   "display": "standalone",
