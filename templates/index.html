@@ -6,22 +6,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* Custom styles for index page only */
+    /* Light Mode overrides for index page */
     body.index-page {
-        background: transparent !important;
-        color: #ffffff;
+        background: var(--color-surface, #f6faff) !important;
+        color: var(--color-on-surface, #141d23) !important;
         overflow-x: hidden;
     }
 
-    /* Deep Oceanic Gradient for the index background */
+    /* Remove fixed dark background */
     .index-background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -2;
-        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        display: none;
     }
 
     /* Subtle overlay for texture */
